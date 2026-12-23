@@ -1,0 +1,12 @@
+{
+  "name": "deepseek-web",
+  "version": "1.0.0",
+  "description": "通过独立后台浏览器调用已登录的 DeepSeek 官方网页聊天，默认深度思考和智能搜索。",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "requires_local_executor": true,
+  "interface": {
+    "displayName": "DeepSeek",
+    "shortDescription": "DeepSeek 网页 · 深度思考 · 智能搜索"
+  }
+}

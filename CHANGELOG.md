@@ -1,5 +1,10 @@
 # Changelog
 
+### Documentation · 2026-12-25
+
+- Added a project banner, direct links to setup and tools, and a worked Codex prompt. The Chinese overview covers the default workflow.
+- Made the default-profile login the primary installation path. Kept custom storage and direct MCP registration together so authorization uses the same profile as the bridge.
+
 ## 1.0.0
 
 - Initial local Codex marketplace plugin for the official DeepSeek web chat.

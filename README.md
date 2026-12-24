@@ -1,33 +1,25 @@
 <div align="center">
 
-# DeepSeek Web Bridge
+<img src="assets/hero.svg" alt="DeepSeek Web Bridge" width="100%" />
 
-### Your DeepSeek research companion, directly inside Codex.
+[![Release v1.0.0](https://img.shields.io/badge/release-v1.0.0-3468ce?style=flat-square)](https://github.com/Uderwood-TZ/deepseek-web-bridge/releases/tag/v1.0.0) [![Windows](https://img.shields.io/badge/Windows-local-1672AE?style=flat-square)](#quick-start) [![MCP](https://img.shields.io/badge/MCP-stdio-46556C?style=flat-square)](https://modelcontextprotocol.io/) [![MIT license](https://img.shields.io/badge/license-MIT-4C596A?style=flat-square)](LICENSE)
 
-**深度思考 · 智能搜索 · 独立后台浏览器**
-
-[![Release](https://img.shields.io/badge/release-v1.0.0-4d69f5?style=flat-square)](CHANGELOG.md)
-[![MCP](https://img.shields.io/badge/MCP-stdio-0ea5e9?style=flat-square)](https://modelcontextprotocol.io/)
-[![Windows](https://img.shields.io/badge/Windows-Chrome-0078d4?style=flat-square)](#quick-start)
-[![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab?style=flat-square)](https://python.org/)
-[![License](https://img.shields.io/badge/license-MIT-555?style=flat-square)](LICENSE)
-
-[Quick start](#quick-start) · [What it can do](#what-it-can-do) · [Tools](#tools) · [Configuration](#configuration) · [Changelog](CHANGELOG.md)
+[Quick start](#quick-start) &nbsp;·&nbsp; [Tools](#tools) &nbsp;·&nbsp; [Saved answers](#multiple-windows-and-output-storage) &nbsp;·&nbsp; [Changelog](CHANGELOG.md) &nbsp;·&nbsp; [中文](#中文简介)
 
 </div>
 
----
+Ask **`@DeepSeek`** to research a question in [DeepSeek Chat](https://chat.deepseek.com/). The bridge verifies **Deep Thinking** and **Smart Search** before sending, then saves the answer and available source links for that job.
 
-DeepSeek Web Bridge connects your signed-in [DeepSeek web chat](https://chat.deepseek.com/) to the local Codex MCP plugin system. Delegate a research question, request a second opinion, or ask DeepSeek to independently check an argument through the normal web chat interface. The bridge uses a dedicated Chrome profile on an invisible Windows desktop.
+> `@DeepSeek` Compare two published estimates of the Hubble constant. Give the value, uncertainty and original source for each.
 
-Deep Thinking and Smart Search are both enabled by default. Every submission verifies both actual control states and the full prompt.
+The default enables both switches. For a longer search, keep the job ID and use `get_task` to collect the result.
 
 ## What it can do
 
 | Feature | Behavior |
 | --- | --- |
-| **@DeepSeek** | Call the local web bridge inside a fresh Codex conversation. |
-| **Deep Thinking + Smart Search** | Both switches default to on; either can be disabled on request. |
+| **`@DeepSeek`** | Call the local web bridge inside a fresh Codex conversation. |
+| **Deep Thinking + Smart Search** | Both switches start on. You can turn off either one per request. |
 | **Dedicated Chrome** | Persistent sign-in in a separate profile using a dedicated Win32 desktop. |
 | **Multiple Codex windows** | Shared persistent FIFO queue and cross-process locking. |
 | **Saved results** | Per-job Markdown answer and JSON metadata, including available answer links. |
@@ -41,23 +33,39 @@ Deep Thinking and Smart Search are both enabled by default. Every submission ver
 - Python 3.10+ (the bundled Codex runtime is detected when available).
 - An authorized personal DeepSeek web account.
 
-```powershell
-codex plugin marketplace add Uderwood-TZ/deepseek-web-bridge
-codex plugin add deepseek-web@deepseek-web-bridge
-```
-
-From a local clone, you can also set an explicit output directory and perform the one-time dedicated-profile login:
+For a first installation, clone the repository so you can run the sign-in helper.
 
 ```powershell
 git clone https://github.com/Uderwood-TZ/deepseek-web-bridge.git
 cd deepseek-web-bridge
 codex plugin marketplace add .
 codex plugin add deepseek-web@deepseek-web-bridge
-python register.py --output-root D:\DeepSeekBridge
-python authorize.py start --output-root D:\DeepSeekBridge
-# Complete the official login manually in the temporary dedicated window.
-python authorize.py finish --output-root D:\DeepSeekBridge
+python authorize.py start
+# Sign in to DeepSeek in the dedicated window before continuing.
+python authorize.py finish
 ```
+
+<details>
+<summary>Existing profile or custom output directory</summary>
+
+If you already authorized the default profile, you can install the plugin directly from GitHub.
+
+```powershell
+codex plugin marketplace add Uderwood-TZ/deepseek-web-bridge
+codex plugin add deepseek-web@deepseek-web-bridge
+```
+
+For direct MCP registration from a local clone, choose one root for the browser profile and the output files. Use the same path for both sign-in commands and the registered server.
+
+```powershell
+$bridgeRoot = Join-Path $env:LOCALAPPDATA "DeepSeekBridge"
+python register.py --output-root $bridgeRoot
+python authorize.py start --output-root $bridgeRoot
+# Complete sign-in before finishing.
+python authorize.py finish --output-root $bridgeRoot
+```
+
+</details>
 
 Open a fresh local Codex conversation and select **`@DeepSeek`**. The dedicated Chrome profile preserves the authorization across conversations.
 
@@ -73,9 +81,9 @@ Open a fresh local Codex conversation and select **`@DeepSeek`**. The dedicated 
 
 Both task entry points accept `prompt`, `deep_think` (default true), `smart_search` (default true), and `timeout_seconds`. Keep the returned job ID for polling rather than submitting another copy of the question.
 
-> @DeepSeek Use deep thinking and smart search to independently review this problem.
+> `@DeepSeek` Use deep thinking and smart search to independently review this problem.
 
-> @DeepSeek Analyze the proposed solution with smart search enabled and return the supporting sources.
+> `@DeepSeek` Analyze the proposed solution with smart search enabled and return the supporting sources.
 
 ## Multiple windows and output storage
 
@@ -112,3 +120,11 @@ The live test sends four distinct short questions to the signed-in web chat and 
 ## License
 
 [MIT](LICENSE). DeepSeek and Codex are the names of their respective products. This project is independent of their operators.
+
+## 中文简介
+
+在专用 Chrome 窗口完成一次登录后，用 `@DeepSeek` 提问。深度思考和智能搜索默认开启。多窗口共享队列，每个问题有独立的任务号和结果目录。
+
+---
+
+[Back to quick start](#quick-start) &nbsp;·&nbsp; [Release notes](https://github.com/Uderwood-TZ/deepseek-web-bridge/releases) &nbsp;·&nbsp; [Report an issue](https://github.com/Uderwood-TZ/deepseek-web-bridge/issues/new)

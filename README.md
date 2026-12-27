@@ -14,6 +14,10 @@ Ask **`@DeepSeek`** to research a question in [DeepSeek Chat](https://chat.deeps
 
 The default enables both switches. For a longer search, keep the job ID and use `get_task` to collect the result.
 
+**Related projects** &nbsp;·&nbsp; [Example and setup](https://uderwood-tz.github.io/codex-bridges/projects/deepseek-web/) &nbsp;·&nbsp; [All 11 plugins](https://uderwood-tz.github.io/codex-bridges/#marketplace)
+
+Try [Kimi](https://github.com/Uderwood-TZ/kimi-web-bridge) for a critique of the argument. The experimental [Capy](https://github.com/Uderwood-TZ/capy-desktop-bridge) bridge checks a separate DeepSeek route before sending.
+
 ## What it can do
 
 | Feature | Behavior |
@@ -122,6 +126,8 @@ The live test sends four distinct short questions to the signed-in web chat and 
 [MIT](LICENSE). DeepSeek and Codex are the names of their respective products. This project is independent of their operators.
 
 ## 中文简介
+
+用 [Kimi](https://github.com/Uderwood-TZ/kimi-web-bridge) 复核论证。实验性的 [Capy](https://github.com/Uderwood-TZ/capy-desktop-bridge) 可在发送前检查另一条 DeepSeek 线路。 [查看示例](https://uderwood-tz.github.io/codex-bridges/projects/deepseek-web/#zh) · [中文插件目录](https://uderwood-tz.github.io/codex-bridges/zh/#marketplace)
 
 在专用 Chrome 窗口完成一次登录后，用 `@DeepSeek` 提问。深度思考和智能搜索默认开启。多窗口共享队列，每个问题有独立的任务号和结果目录。
 
